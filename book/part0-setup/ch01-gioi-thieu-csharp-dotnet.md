@@ -53,9 +53,13 @@ Trước đây có nhiều "nhánh" .NET tách rời. Từ **.NET 5** trở đi,
 nền tảng duy nhất, gọi đơn giản là **.NET**, mã nguồn mở, đa nền tảng, phát hành mỗi năm một bản
 lớn vào tháng 11:
 
-- Năm **chẵn**: bản **LTS** (Long-Term Support) — hỗ trợ dài hạn (3 năm), phù hợp học tập và sản
-  xuất. Ví dụ .NET 8, **.NET 10**.
-- Năm **lẻ**: bản STS — hỗ trợ ngắn hơn.
+- Số **phiên bản chính chẵn**: bản **LTS** (Long-Term Support), ví dụ .NET 8 và **.NET 10**.
+- Số **phiên bản chính lẻ**: bản **STS**, hỗ trợ ngắn hơn. Đây là số phiên bản, không phải
+  năm dương lịch: .NET 10 ra vào năm 2025.
+
+**Mốc rà soát: 05/12/2026.** .NET 10 là dòng LTS mà sách sử dụng. Xem
+[chính sách hỗ trợ chính thức](https://dotnet.microsoft.com/en-us/platform/support/policy)
+để biết ngày hết hỗ trợ và bản vá; trước khi triển khai, cài bản vá mới nhất trong dòng đang dùng.
 
 **Sách này dùng .NET 10 (LTS)** cho toàn bộ code mẫu, và chỉ dạy công nghệ hiện đại. Kiến thức
 C# bạn học vẫn đúng với các bản sau; tính năng chỉ có ở phiên bản mới sẽ được ghi chú rõ.
@@ -76,6 +80,7 @@ C# bạn học vẫn đúng với các bản sau; tính năng chỉ có ở phi�
 | **Tập 1** (sách này) | Ngôn ngữ C#, OOP, collection, LINQ, async, I/O, test — viết được ứng dụng console hoàn chỉnh |
 | **Tập 2** | ASP.NET Core: Web API, MVC, Razor Pages, Blazor, Entity Framework Core |
 | **Tập 3** | Web nâng cao: kiến trúc phân lớp, design pattern, bảo mật, deploy |
+| **Tập 4** | AI trong ứng dụng .NET: LLM, RAG, agent, đánh giá và kiểm thử |
 
 ## Lỗi thường gặp
 

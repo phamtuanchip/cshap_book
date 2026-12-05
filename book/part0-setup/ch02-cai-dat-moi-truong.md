@@ -17,9 +17,11 @@ Tải SDK (không phải chỉ Runtime) tại [dotnet.microsoft.com/download](ht
   ```
   winget install Microsoft.DotNet.SDK.10
   ```
-- **macOS**: dùng file `.pkg`, hoặc `brew install --cask dotnet-sdk`.
-- **Linux**: cài theo hướng dẫn của bản phân phối (Ubuntu: `sudo apt install dotnet-sdk-10.0`, tên gói
-  có thể khác nhau tuỳ phiên bản hệ điều hành).
+- **macOS**: lấy [bộ cài .NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0),
+  chọn Arm64 nếu dùng Apple Silicon hoặc x64 nếu dùng Intel. Tránh chọn một lệnh cài không
+  chỉ định dòng SDK nếu đang muốn khớp chính xác bài trong sách.
+- **Linux**: làm theo [hướng dẫn cài theo bản phân phối](https://learn.microsoft.com/dotnet/core/install/linux).
+  Trên Ubuntu, khả năng cài gói `dotnet-sdk-10.0` tùy bản Ubuntu và nguồn gói đang bật.
 
 Mở terminal **mới** (để nhận biến môi trường `PATH`) và kiểm tra:
 
@@ -60,14 +62,14 @@ nhẹ. Sách này luôn kèm **lệnh `dotnet` dòng lệnh** tương đương, 
 | `dotnet run` | Biên dịch và chạy project trong thư mục hiện tại |
 | `dotnet build` | Chỉ biên dịch |
 | `dotnet test` | Chạy unit test |
-| `dotnet add package <tên>` | Thêm thư viện NuGet |
+| `dotnet package add <tên>` | Thêm gói NuGet (.NET 10); bạn vẫn có thể gặp cú pháp cũ `dotnet add package` |
 
 Ta sẽ dùng chúng ngay ở chương sau.
 
 ## Thử nhanh cho chắc
 
 ```
-dotnet new console -n Thu
+dotnet new console -n Thu --framework net10.0
 cd Thu
 dotnet run
 ```
@@ -78,7 +80,9 @@ Nếu thấy `Hello, World!` in ra, môi trường của bạn đã sẵn sàng.
 
 - **Lệnh `dotnet` không nhận**: chưa mở terminal mới sau khi cài, hoặc `PATH` thiếu thư mục dotnet.
 - **Cài nhiều SDK, chạy nhầm phiên bản**: kiểm tra bằng `dotnet --list-sdks`. Có thể ghim phiên bản
-  cho một thư mục bằng file `global.json` (tạo bằng `dotnet new globaljson --sdk-version 10.0.100`).
+  cho một thư mục bằng file `global.json`. Khi tạo bằng `dotnet new globaljson --sdk-version …`,
+  thay dấu ba chấm bằng một phiên bản thực có trong `dotnet --list-sdks`; không chép máy móc
+  một số bản ví dụ. `global.json` chọn SDK; `TargetFramework` trong project chọn framework đích.
 - **VS Code không gợi ý code C#**: chưa cài **C# Dev Kit**, hoặc bạn mở *một file lẻ* thay vì mở
   *thư mục* project.
 - **Visual Studio thiếu template web**: chạy lại Visual Studio Installer, thêm workload ASP.NET.

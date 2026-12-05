@@ -23,11 +23,23 @@ và các ứng dụng web nâng cao áp dụng design pattern / kiến trúc bes
 > - Tập 3: Docker/docker-compose, GitHub Actions, OIDC với IdP thật, Kubernetes/YARP/MassTransit (chỉ là mẫu theo tài liệu); test tích hợp mô-đun Đơn hàng (Chương 18) bị chính sách Application Control của Windows chặn nạp DLL.
 > - Tập 4: mọi ví dụ dùng **mô hình/embedding giả**; chưa gọi LLM thật, nên không có số liệu về chất lượng mô hình thật.
 
+## Chạy nhanh ví dụ đầu tiên
+
+Cài **.NET 10 SDK** (không chỉ runtime). Kiểm tra bằng `dotnet --list-sdks`, sau đó chạy từ gốc repo:
+
+```shell
+dotnet run --project code/ch03-hello-world/HelloWorld/HelloWorld.csproj
+```
+
+Kết quả: `Xin chao, C#!`. Xem [bản HTML Tập 1](https://phamtuanchip.github.io/cshap_book/tap1/)
+để học tiếp. Dùng `bash tools/smoke-code.sh` để kiểm nhanh HelloWorld, Greeter, các mã lỗi điểm vào và cách Task tổng hợp lỗi; lệnh đó
+không thay cho test Web/API, Docker, Kubernetes hoặc AI của bốn tập.
+
 ## 1. Mục tiêu
 
 - Dạy C# từ **con số 0** — không giả định người đọc từng lập trình hay biết OOP.
 - Giảng OOP (class, encapsulation, kế thừa, đa hình, abstract/interface...) chi tiết, đúng bản chất.
-- Đi trọn lộ trình: ngôn ngữ → ASP.NET Core → kiến trúc nâng cao. Chỉ dạy công nghệ hiện đại (.NET LTS mới nhất), không đề cập nền tảng legacy.
+- Đi trọn lộ trình: ngôn ngữ → ASP.NET Core → kiến trúc nâng cao. Chỉ dạy công nghệ hiện đại (.NET 10 LTS theo mốc hiện tại của sách), không đề cập nền tảng legacy.
 - Mỗi chương có ví dụ code mẫu lưu trong repo, chạy được (không phải snippet rời rạc).
 - Chất lượng "release": đủ để công bố công khai kèm code.
 

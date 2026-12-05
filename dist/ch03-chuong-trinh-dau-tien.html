@@ -21,8 +21,14 @@
 <li>Nhận đối số dòng lệnh qua <code>args</code>.</li>
 </ul>
 <p>Code mẫu đầy đủ: <a href="code/ch03-hello-world/"><code>code/ch03-hello-world/</code></a>.</p>
+<h2>Chạy trước, đọc tiếp sau</h2>
+<p>Nếu đã clone repo, từ thư mục gốc chạy đúng một lệnh:</p>
+<pre class="hljs"><code>dotnet run --project code/ch03-hello-world/HelloWorld/HelloWorld.csproj
+</code></pre>
+<p>Kết quả là <code>Xin chao, C#!</code>. Không cần IDE và không phải <code>cd</code> vào project. Nếu muốn tự tay tạo
+project, dùng phần ngay sau đây trong một thư mục làm việc riêng.</p>
 <h2>Tạo project</h2>
-<pre class="hljs"><code>dotnet new console -n HelloWorld
+<pre class="hljs"><code>dotnet new console -n HelloWorld --framework net10.0
 cd HelloWorld
 </code></pre>
 <p>Lệnh này sinh ra thư mục <code>HelloWorld</code> gồm:</p>
@@ -67,7 +73,9 @@ dịch tự sinh ra class và phương thức <code>Main</code> cho bạn. Đây
 <p>Dòng <code>using System;</code> không còn cần viết: mẫu project bật <strong><code>ImplicitUsings</code></strong>, tự thêm sẵn các
 <code>using</code> phổ biến (<code>System</code>, <code>System.IO</code>, <code>System.Linq</code>, <code>System.Collections.Generic</code>...).</p>
 <blockquote>
-<p>Mỗi project chỉ được có <strong>một</strong> điểm vào. Top-level statements chỉ được dùng trong <strong>một</strong> file.</p>
+<p>Top-level statements chỉ được dùng trong <strong>một</strong> file của project, và khi có chúng thì
+trình biên dịch dùng điểm vào do nó sinh ra. Muốn thử dạng <code>Main</code> truyền thống, <strong>thay nội
+dung</strong> <code>Program.cs</code>, không thêm ví dụ đó vào song song.</p>
 </blockquote>
 <h2>File <code>.csproj</code> — hồ sơ của dự án</h2>
 <pre class="hljs"><code><span class="hljs-tag">&lt;<span class="hljs-name">Project</span> <span class="hljs-attr">Sdk</span>=<span class="hljs-string">&quot;Microsoft.NET.Sdk&quot;</span>&gt;</span>
@@ -145,8 +153,10 @@ Day la doi so dong lenh nhan duoc: 1 doi so.
 file <code>.csproj</code>, hoặc dùng <code>dotnet run --project HelloWorld</code>.</li>
 <li><strong>Thiếu dấu <code>;</code> cuối lệnh</strong> → lỗi biên dịch <code>CS1002: ; expected</code>. Mỗi câu lệnh C# kết thúc bằng <code>;</code>.</li>
 <li><strong>Sai hoa/thường</strong>: <code>console.writeline</code> là sai; đúng là <code>Console.WriteLine</code>. C# <strong>phân biệt</strong> hoa/thường.</li>
-<li><strong>Hai điểm vào</strong> (<code>CS0017: Program has more than one entry point</code>): dùng cả top-level statements ở
-nhiều file, hoặc vừa có <code>Main</code> vừa có top-level statements.</li>
+<li><strong>Phân biệt lỗi điểm vào:</strong> top-level statements ở nhiều file gây <code>CS8802</code>. Khi vừa có
+top-level statements vừa có <code>Main</code> tường minh, <code>Main</code> bị bỏ qua và thường có cảnh báo
+<code>CS7022</code>. <code>CS0017</code> là nhiều phương thức <code>Main</code> hợp lệ mà trình biên dịch chưa biết chọn
+cái nào. Xem <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/entry-point-errors">giải thích các mã lỗi</a>.</li>
 <li><strong>Quên <code>--</code> khi truyền đối số</strong>, khiến <code>dotnet run</code> hiểu nhầm đối số là tuỳ chọn của chính nó.</li>
 </ul>
 <h2>Bài tập</h2>

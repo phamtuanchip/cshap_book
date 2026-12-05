@@ -53,19 +53,21 @@ lại của phương thức <strong>chạy tiếp</strong> từ chỗ dừng.</l
 <code>Main</code>/top-level statements có thể dùng <code>await</code> trực tiếp.</p>
 <p>Bên trong, trình biên dịch biến phương thức <code>async</code> thành một <strong>máy trạng thái</strong>; bạn viết code tuần tự dễ đọc mà không
 phải lồng callback.</p>
-<h2>Chạy tuần tự hay song song?</h2>
+<h2>Chạy tuần tự hay chồng thời gian chờ?</h2>
 <pre class="hljs"><code><span class="hljs-comment">// Tuần tự: ~600 ms — đợi A xong mới bắt đầu B</span>
 <span class="hljs-keyword">await</span> TaiDuLieuAsync(<span class="hljs-string">&quot;A&quot;</span>, <span class="hljs-number">300</span>);
 <span class="hljs-keyword">await</span> TaiDuLieuAsync(<span class="hljs-string">&quot;B&quot;</span>, <span class="hljs-number">300</span>);
 
-<span class="hljs-comment">// Song song: ~300 ms — bắt đầu cả hai TRƯỚC, rồi mới đợi</span>
+<span class="hljs-comment">// Chờ I/O đồng thời: ~300 ms — bắt đầu cả hai TRƯỚC, rồi mới đợi</span>
 <span class="hljs-keyword">var</span> tA = TaiDuLieuAsync(<span class="hljs-string">&quot;A&quot;</span>, <span class="hljs-number">300</span>);
 <span class="hljs-keyword">var</span> tB = TaiDuLieuAsync(<span class="hljs-string">&quot;B&quot;</span>, <span class="hljs-number">300</span>);
 <span class="hljs-keyword">await</span> Task.WhenAll(tA, tB);
 </code></pre>
-<p>Điểm mấu chốt: <strong>gọi phương thức async bắt đầu Task ngay</strong>; <code>await</code> mới là lúc chờ. Muốn song song, đừng <code>await</code>
-ngay từng cái. <code>await Task.WhenAll(...)</code> chờ tất cả (và nếu Task trả <code>T</code>, kết quả là mảng <code>T[]</code>);
-<code>await Task.WhenAny(...)</code> chờ <strong>cái đầu tiên</strong> xong (dùng cho timeout, &quot;lấy nguồn nhanh nhất&quot;).</p>
+<p>Một phương thức <code>async</code> thông thường chạy phần đầu ngay khi được gọi, đến lúc gặp một <code>await</code>
+chưa hoàn thành. <code>Task.WhenAll</code> chờ các tác vụ đã được bắt đầu; nó không tự đẩy tính toán lên
+nhiều luồng CPU. Khi mỗi tác vụ trả một <code>T</code>, kết quả là <code>T[]</code> theo thứ tự đầu vào.
+<code>await Task.WhenAny(...)</code> lấy <strong>Task hoàn thành trước</strong>; hãy <code>await</code> tiếp Task đó để nhận kết quả
+hoặc ngoại lệ. Các Task còn lại không tự bị hủy.</p>
 <p>Với danh sách: <code>var kq = await Task.WhenAll(ds.Select(x =&gt; XuLyAsync(x)));</code>. Nhớ giới hạn số lượng đồng thời
 (<code>SemaphoreSlim</code>, <code>Parallel.ForEachAsync</code>) nếu danh sách lớn.</p>
 <h2>Xử lý lỗi</h2>
@@ -73,8 +75,11 @@ ngay từng cái. <code>await Task.WhenAll(...)</code> chờ tất cả (và n�
 <pre class="hljs"><code><span class="hljs-keyword">try</span> { <span class="hljs-keyword">await</span> LoiAsync(); }
 <span class="hljs-keyword">catch</span> (InvalidOperationException e) { ... }   <span class="hljs-comment">// bắt bình thường như code đồng bộ</span>
 </code></pre>
-<p>Với <code>Task.WhenAll</code>, <code>await</code> ném ngoại lệ <strong>đầu tiên</strong>; các lỗi còn lại nằm trong <code>task.Exception</code> (<code>AggregateException</code>).
-Nếu không bao giờ <code>await</code> một Task lỗi, lỗi bị &quot;nuốt&quot; lặng lẽ (fire-and-forget) — luôn <code>await</code> hoặc xử lý kết quả.</p>
+<p>Với <code>Task.WhenAll</code>, <code>await</code> ném lại một ngoại lệ; đừng dựa vào thứ tự hoàn thành để đoán lỗi nào
+sẽ được ném. Nếu cần xem tất cả, giữ Task tổng hợp rồi đọc <code>all.Exception.InnerExceptions</code> khi
+<code>all.IsFaulted</code>. Với Task bị hủy, <code>Exception</code> có thể là <code>null</code>.
+Xem <a href="https://learn.microsoft.com/dotnet/standard/asynchronous-programming-patterns/task-exception-handling">cách xử lý ngoại lệ Task</a>.
+Đừng bỏ Task lỗi không người theo dõi; hãy <code>await</code> hoặc giao cho cơ chế xử lý kết quả rõ ràng.</p>
 <h2>Huỷ việc: <code>CancellationToken</code></h2>
 <p>Việc chạy lâu phải cho phép <strong>huỷ</strong> (người dùng bấm Cancel, request bị ngắt, hết timeout):</p>
 <pre class="hljs"><code><span class="hljs-keyword">using</span> <span class="hljs-keyword">var</span> cts = <span class="hljs-keyword">new</span> CancellationTokenSource(TimeSpan.FromMilliseconds(<span class="hljs-number">250</span>));   <span class="hljs-comment">// tự huỷ sau 250 ms</span>

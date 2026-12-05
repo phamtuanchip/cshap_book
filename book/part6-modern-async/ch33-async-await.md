@@ -48,22 +48,24 @@ Quy ước: tên phương thức bất đồng bộ kết thúc bằng **`Async`
 Bên trong, trình biên dịch biến phương thức `async` thành một **máy trạng thái**; bạn viết code tuần tự dễ đọc mà không
 phải lồng callback.
 
-## Chạy tuần tự hay song song?
+## Chạy tuần tự hay chồng thời gian chờ?
 
 ```csharp
 // Tuần tự: ~600 ms — đợi A xong mới bắt đầu B
 await TaiDuLieuAsync("A", 300);
 await TaiDuLieuAsync("B", 300);
 
-// Song song: ~300 ms — bắt đầu cả hai TRƯỚC, rồi mới đợi
+// Chờ I/O đồng thời: ~300 ms — bắt đầu cả hai TRƯỚC, rồi mới đợi
 var tA = TaiDuLieuAsync("A", 300);
 var tB = TaiDuLieuAsync("B", 300);
 await Task.WhenAll(tA, tB);
 ```
 
-Điểm mấu chốt: **gọi phương thức async bắt đầu Task ngay**; `await` mới là lúc chờ. Muốn song song, đừng `await`
-ngay từng cái. `await Task.WhenAll(...)` chờ tất cả (và nếu Task trả `T`, kết quả là mảng `T[]`);
-`await Task.WhenAny(...)` chờ **cái đầu tiên** xong (dùng cho timeout, "lấy nguồn nhanh nhất").
+Một phương thức `async` thông thường chạy phần đầu ngay khi được gọi, đến lúc gặp một `await`
+chưa hoàn thành. `Task.WhenAll` chờ các tác vụ đã được bắt đầu; nó không tự đẩy tính toán lên
+nhiều luồng CPU. Khi mỗi tác vụ trả một `T`, kết quả là `T[]` theo thứ tự đầu vào.
+`await Task.WhenAny(...)` lấy **Task hoàn thành trước**; hãy `await` tiếp Task đó để nhận kết quả
+hoặc ngoại lệ. Các Task còn lại không tự bị hủy.
 
 Với danh sách: `var kq = await Task.WhenAll(ds.Select(x => XuLyAsync(x)));`. Nhớ giới hạn số lượng đồng thời
 (`SemaphoreSlim`, `Parallel.ForEachAsync`) nếu danh sách lớn.
@@ -77,8 +79,11 @@ try { await LoiAsync(); }
 catch (InvalidOperationException e) { ... }   // bắt bình thường như code đồng bộ
 ```
 
-Với `Task.WhenAll`, `await` ném ngoại lệ **đầu tiên**; các lỗi còn lại nằm trong `task.Exception` (`AggregateException`).
-Nếu không bao giờ `await` một Task lỗi, lỗi bị "nuốt" lặng lẽ (fire-and-forget) — luôn `await` hoặc xử lý kết quả.
+Với `Task.WhenAll`, `await` ném lại một ngoại lệ; đừng dựa vào thứ tự hoàn thành để đoán lỗi nào
+sẽ được ném. Nếu cần xem tất cả, giữ Task tổng hợp rồi đọc `all.Exception.InnerExceptions` khi
+`all.IsFaulted`. Với Task bị hủy, `Exception` có thể là `null`.
+Xem [cách xử lý ngoại lệ Task](https://learn.microsoft.com/dotnet/standard/asynchronous-programming-patterns/task-exception-handling).
+Đừng bỏ Task lỗi không người theo dõi; hãy `await` hoặc giao cho cơ chế xử lý kết quả rõ ràng.
 
 ## Huỷ việc: `CancellationToken`
 

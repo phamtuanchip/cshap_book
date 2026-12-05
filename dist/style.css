@@ -115,6 +115,6 @@ th { background: var(--code-bg); }
 
 @media (max-width: 800px) {
   .layout { flex-direction: column; }
-  .sidebar { width: 100%; height: auto; position: static; }
+  .sidebar { width: 100%; height: auto; max-height: min(30vh, 14rem); overflow-y: auto; position: static; }
   .content { padding: 24px; }
 }

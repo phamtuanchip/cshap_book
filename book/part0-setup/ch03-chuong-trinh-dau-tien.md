@@ -11,10 +11,21 @@ Sau chương này, bạn sẽ:
 
 Code mẫu đầy đủ: [`code/ch03-hello-world/`](../../code/ch03-hello-world/).
 
+## Chạy trước, đọc tiếp sau
+
+Nếu đã clone repo, từ thư mục gốc chạy đúng một lệnh:
+
+```shell
+dotnet run --project code/ch03-hello-world/HelloWorld/HelloWorld.csproj
+```
+
+Kết quả là `Xin chao, C#!`. Không cần IDE và không phải `cd` vào project. Nếu muốn tự tay tạo
+project, dùng phần ngay sau đây trong một thư mục làm việc riêng.
+
 ## Tạo project
 
 ```
-dotnet new console -n HelloWorld
+dotnet new console -n HelloWorld --framework net10.0
 cd HelloWorld
 ```
 
@@ -79,7 +90,9 @@ Giải phẫu:
 Dòng `using System;` không còn cần viết: mẫu project bật **`ImplicitUsings`**, tự thêm sẵn các
 `using` phổ biến (`System`, `System.IO`, `System.Linq`, `System.Collections.Generic`...).
 
-> Mỗi project chỉ được có **một** điểm vào. Top-level statements chỉ được dùng trong **một** file.
+> Top-level statements chỉ được dùng trong **một** file của project, và khi có chúng thì
+> trình biên dịch dùng điểm vào do nó sinh ra. Muốn thử dạng `Main` truyền thống, **thay nội
+> dung** `Program.cs`, không thêm ví dụ đó vào song song.
 
 ## File `.csproj` — hồ sơ của dự án
 
@@ -150,8 +163,10 @@ Day la doi so dong lenh nhan duoc: 1 doi so.
   file `.csproj`, hoặc dùng `dotnet run --project HelloWorld`.
 - **Thiếu dấu `;` cuối lệnh** → lỗi biên dịch `CS1002: ; expected`. Mỗi câu lệnh C# kết thúc bằng `;`.
 - **Sai hoa/thường**: `console.writeline` là sai; đúng là `Console.WriteLine`. C# **phân biệt** hoa/thường.
-- **Hai điểm vào** (`CS0017: Program has more than one entry point`): dùng cả top-level statements ở
-  nhiều file, hoặc vừa có `Main` vừa có top-level statements.
+- **Phân biệt lỗi điểm vào:** top-level statements ở nhiều file gây `CS8802`. Khi vừa có
+  top-level statements vừa có `Main` tường minh, `Main` bị bỏ qua và thường có cảnh báo
+  `CS7022`. `CS0017` là nhiều phương thức `Main` hợp lệ mà trình biên dịch chưa biết chọn
+  cái nào. Xem [giải thích các mã lỗi](https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/entry-point-errors).
 - **Quên `--` khi truyền đối số**, khiến `dotnet run` hiểu nhầm đối số là tuỳ chọn của chính nó.
 
 ## Bài tập

@@ -26,9 +26,11 @@
 <li><strong>Windows</strong>: chạy file cài đặt <code>.exe</code>, hoặc dùng winget:<pre class="hljs"><code>winget install Microsoft.DotNet.SDK.10
 </code></pre>
 </li>
-<li><strong>macOS</strong>: dùng file <code>.pkg</code>, hoặc <code>brew install --cask dotnet-sdk</code>.</li>
-<li><strong>Linux</strong>: cài theo hướng dẫn của bản phân phối (Ubuntu: <code>sudo apt install dotnet-sdk-10.0</code>, tên gói
-có thể khác nhau tuỳ phiên bản hệ điều hành).</li>
+<li><strong>macOS</strong>: lấy <a href="https://dotnet.microsoft.com/download/dotnet/10.0">bộ cài .NET 10 SDK</a>,
+chọn Arm64 nếu dùng Apple Silicon hoặc x64 nếu dùng Intel. Tránh chọn một lệnh cài không
+chỉ định dòng SDK nếu đang muốn khớp chính xác bài trong sách.</li>
+<li><strong>Linux</strong>: làm theo <a href="https://learn.microsoft.com/dotnet/core/install/linux">hướng dẫn cài theo bản phân phối</a>.
+Trên Ubuntu, khả năng cài gói <code>dotnet-sdk-10.0</code> tùy bản Ubuntu và nguồn gói đang bật.</li>
 </ul>
 <p>Mở terminal <strong>mới</strong> (để nhận biến môi trường <code>PATH</code>) và kiểm tra:</p>
 <pre class="hljs"><code>dotnet --version
@@ -100,14 +102,14 @@ nhẹ. Sách này luôn kèm <strong>lệnh <code>dotnet</code> dòng lệnh</st
 <td>Chạy unit test</td>
 </tr>
 <tr>
-<td><code>dotnet add package &lt;tên&gt;</code></td>
-<td>Thêm thư viện NuGet</td>
+<td><code>dotnet package add &lt;tên&gt;</code></td>
+<td>Thêm gói NuGet (.NET 10); bạn vẫn có thể gặp cú pháp cũ <code>dotnet add package</code></td>
 </tr>
 </tbody>
 </table>
 <p>Ta sẽ dùng chúng ngay ở chương sau.</p>
 <h2>Thử nhanh cho chắc</h2>
-<pre class="hljs"><code>dotnet new console -n Thu
+<pre class="hljs"><code>dotnet new console -n Thu --framework net10.0
 cd Thu
 dotnet run
 </code></pre>
@@ -116,7 +118,9 @@ dotnet run
 <ul>
 <li><strong>Lệnh <code>dotnet</code> không nhận</strong>: chưa mở terminal mới sau khi cài, hoặc <code>PATH</code> thiếu thư mục dotnet.</li>
 <li><strong>Cài nhiều SDK, chạy nhầm phiên bản</strong>: kiểm tra bằng <code>dotnet --list-sdks</code>. Có thể ghim phiên bản
-cho một thư mục bằng file <code>global.json</code> (tạo bằng <code>dotnet new globaljson --sdk-version 10.0.100</code>).</li>
+cho một thư mục bằng file <code>global.json</code>. Khi tạo bằng <code>dotnet new globaljson --sdk-version …</code>,
+thay dấu ba chấm bằng một phiên bản thực có trong <code>dotnet --list-sdks</code>; không chép máy móc
+một số bản ví dụ. <code>global.json</code> chọn SDK; <code>TargetFramework</code> trong project chọn framework đích.</li>
 <li><strong>VS Code không gợi ý code C#</strong>: chưa cài <strong>C# Dev Kit</strong>, hoặc bạn mở <em>một file lẻ</em> thay vì mở
 <em>thư mục</em> project.</li>
 <li><strong>Visual Studio thiếu template web</strong>: chạy lại Visual Studio Installer, thêm workload <a href="http://ASP.NET">ASP.NET</a>.</li>
