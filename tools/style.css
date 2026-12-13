@@ -118,3 +118,10 @@ th { background: var(--code-bg); }
   .sidebar { width: 100%; height: auto; max-height: min(30vh, 14rem); overflow-y: auto; position: static; }
   .content { padding: 24px; }
 }
+
+/* Màn hình hẹp: nội dung không tràn ngang; bảng và sơ đồ rộng tự cuộn trong khung */
+@media (max-width: 800px) {
+  .content { width: 100%; max-width: 100%; min-width: 0; overflow-wrap: break-word; }
+  .content table { display: block; overflow-x: auto; }
+  .content :not(pre) > code { overflow-wrap: anywhere; }
+}

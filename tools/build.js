@@ -104,7 +104,7 @@ function renderPage({ title, bodyHtml, activeNum, prev, next }) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${title} — ${manifest.title}</title>
+<title>${title.replace(/`/g, '').replace(/&/g, '&amp;').replace(/</g, '&lt;')} — ${manifest.title}</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
